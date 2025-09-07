@@ -1,0 +1,204 @@
+<div class="container my-4">
+  <h2 class="mb-4">Transport Carriers</h2>
+
+  <div class="mb-3">
+    <input type="text" class="form-control" placeholder="Search carriers" 
+           (keyup)="applyFilter($any($event.target).value)">
+  </div>
+
+  <div class="mb-3">
+    <button class="btn btn-primary me-2" (click)="showAdvanced = !showAdvanced">
+      {{ showAdvanced ? 'Hide' : 'Show' }} Advanced Filter
+    </button>
+    <button class="btn btn-warning" (click)="exportToExcel()">Export to Excel</button>
+  </div>
+
+  <div *ngIf="showAdvanced" class="card card-body mb-3">
+    <div class="row g-3">
+      <div class="col-md-2" *ngFor="let col of displayedColumns">
+        <input type="text" class="form-control" 
+               [ngModel]="getFilterValue(col)" 
+               (ngModelChange)="setFilterValue(col, $event)" 
+               placeholder="Filter {{ col }}">
+      </div>
+      <div class="col-12 mt-2">
+        <button class="btn btn-success" (click)="applyAdvancedFilter()">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+
+<!-- Table -->
+<table mat-table [dataSource]="pagedData" class="mat-elevation-z8 carrier-table">
+
+  <ng-container matColumnDef="CARRIER">
+    <th mat-header-cell *matHeaderCellDef>Carrier</th>
+    <td mat-cell *matCellDef="let element">{{ element.CARRIER }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="PHONE">
+    <th mat-header-cell *matHeaderCellDef>Phone</th>
+    <td mat-cell *matCellDef="let element">{{ element.PHONE }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="CONTACT">
+    <th mat-header-cell *matHeaderCellDef>Contact</th>
+    <td mat-cell *matCellDef="let element">{{ element.CONTACT }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="LOCATIONS_INPUT">
+    <th mat-header-cell *matHeaderCellDef>Locations</th>
+    <td mat-cell *matCellDef="let element">{{ element.LOCATIONS_INPUT }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="NOTES">
+    <th mat-header-cell *matHeaderCellDef>Notes</th>
+    <td mat-cell *matCellDef="let element">{{ element.NOTES }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [length]="filteredData.length"
+               [pageSize]="pageSize"
+               [pageIndex]="pageIndex"
+               [pageSizeOptions]="[5,10,20,50]"
+               (page)="onPageChange($event)">
+</mat-paginator>
+</div>
+
+<!-- <h2>Transport Carriers</h2>
+
+<div class="filter-container">
+
+    <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Search</mat-label>
+        <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Search carriers" />
+    </mat-form-field>
+
+    <button mat-stroked-button color="primary" (click)="showAdvanced = !showAdvanced">
+        {{ showAdvanced ? 'Hide' : 'Show' }} Advanced Filter
+    </button>
+
+    <div *ngIf="showAdvanced" class="advanced-filter">
+        <div class="filter-row" *ngFor="let col of displayedColumns">
+            <mat-form-field appearance="outline">
+                <mat-label>{{ col }}</mat-label>
+
+                <input matInput [ngModel]="getFilterValueForColumn(col)"
+                    (ngModelChange)="setFilterValueForColumn(col, $event)" placeholder="Filter {{ col }}" />
+
+
+            </mat-form-field>
+        </div>
+        <button mat-raised-button color="accent" (click)="applyAdvancedFilter()">Apply Filter</button>
+    </div>
+
+
+    <button mat-raised-button color="warn" (click)="exportToExcel()">Export to Excel</button>
+</div>
+
+
+<table mat-table [dataSource]="pagedData" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="CARRIER">
+        <th mat-header-cell *matHeaderCellDef>Carrier</th>
+        <td mat-cell *matCellDef="let element">{{ element.CARRIER }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="PHONE">
+        <th mat-header-cell *matHeaderCellDef>Phone</th>
+        <td mat-cell *matCellDef="let element">{{ element.PHONE }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="CONTACT">
+        <th mat-header-cell *matHeaderCellDef>Contact</th>
+        <td mat-cell *matCellDef="let element">{{ element.CONTACT }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="LOCATIONS_INPUT">
+        <th mat-header-cell *matHeaderCellDef>Locations</th>
+        <td mat-cell *matCellDef="let element">{{ element.LOCATIONS_INPUT }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="NOTES">
+        <th mat-header-cell *matHeaderCellDef>Notes</th>
+        <td mat-cell *matCellDef="let element">{{ element.NOTES }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [length]="filteredData.length" [pageSize]="pageSize" [pageIndex]="pageIndex"
+    [pageSizeOptions]="[5,10,20,50]" (page)="onPageChange($event)">
+</mat-paginator> -->
+<!-- <h2 class="page-title">Transport Carriers</h2>
+
+<div class="filter-container">
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Search</mat-label>
+    <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Search carriers" />
+  </mat-form-field>
+
+  <button mat-stroked-button color="primary" (click)="showAdvanced = !showAdvanced">
+    {{ showAdvanced ? 'Hide' : 'Show' }} Advanced Filter
+  </button>
+
+  <div *ngIf="showAdvanced" class="advanced-filter">
+    <div class="filter-row" *ngFor="let col of displayedColumns">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ col }}</mat-label>
+        <input matInput 
+               [ngModel]="getFilterValue(col)" 
+               (ngModelChange)="setFilterValue(col, $event)" 
+               placeholder="Filter {{ col }}" />
+      </mat-form-field>
+    </div>
+    <button mat-raised-button color="accent" (click)="applyAdvancedFilter()">Apply Filter</button>
+  </div>
+
+  <button mat-raised-button color="warn" (click)="exportToExcel()">Export to Excel</button>
+</div> -->
+
+<!-- Table -->
+<!-- <table mat-table [dataSource]="pagedData" class="mat-elevation-z8 carrier-table">
+
+  <ng-container matColumnDef="CARRIER">
+    <th mat-header-cell *matHeaderCellDef>Carrier</th>
+    <td mat-cell *matCellDef="let element">{{ element.CARRIER }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="PHONE">
+    <th mat-header-cell *matHeaderCellDef>Phone</th>
+    <td mat-cell *matCellDef="let element">{{ element.PHONE }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="CONTACT">
+    <th mat-header-cell *matHeaderCellDef>Contact</th>
+    <td mat-cell *matCellDef="let element">{{ element.CONTACT }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="LOCATIONS_INPUT">
+    <th mat-header-cell *matHeaderCellDef>Locations</th>
+    <td mat-cell *matCellDef="let element">{{ element.LOCATIONS_INPUT }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="NOTES">
+    <th mat-header-cell *matHeaderCellDef>Notes</th>
+    <td mat-cell *matCellDef="let element">{{ element.NOTES }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [length]="filteredData.length"
+               [pageSize]="pageSize"
+               [pageIndex]="pageIndex"
+               [pageSizeOptions]="[5,10,20,50]"
+               (page)="onPageChange($event)">
+</mat-paginator> -->
